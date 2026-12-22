@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Untuk kamu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Caveat:wght@600&family=Quicksand:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#160d24;--panel:#ffffff0d;--line:#ffffff24;--ink:#fdeef4;--soft:#c3adcf;--rose:#ff9dbb;--gold:#ffd9a0;--paper:#fff4ec;--pen:#4a2140;
+--d:'Cormorant Garamond',Georgia,serif;--h:'Caveat',cursive;--b:'Quicksand',system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--ink);font:500 16px/1.6 var(--b);background:radial-gradient(120% 70% at 50% 0,#4a2152 0,transparent 70%),var(--bg);background-attachment:fixed}
+canvas#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+main,#gate{max-width:720px;margin:auto;padding:40px 18px 72px}
+main{display:grid;gap:72px}
+main>*{min-width:0}
+h1,h2{font-family:var(--d);font-style:italic;font-weight:600;margin:0;line-height:1.1;text-align:center;text-wrap:balance;overflow-wrap:anywhere}
+h1{font-size:clamp(3rem,15vw,6rem);color:var(--rose);text-shadow:0 0 40px #ff9dbb66}
+h2{font-size:2.2rem;margin-bottom:22px}
+p{margin:0}
+.center{text-align:center}
+.hand{font:600 1.6rem/1.3 var(--h);color:var(--gold)}
+.moon{width:74px;height:74px;border-radius:50%;margin:0 auto 14px;box-shadow:-18px 10px 0 0 var(--gold) inset;transform:rotate(-12deg);filter:drop-shadow(0 0 18px #ffd9a088)}
+.glass{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:22px;backdrop-filter:blur(8px)}
+.days{font:italic 600 clamp(4.5rem,24vw,9rem)/1 var(--d);text-align:center;font-variant-numeric:tabular-nums}
+.parts{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:14px 0}
+.parts span{border:1px solid var(--line);border-radius:99px;padding:4px 14px;font-variant-numeric:tabular-nums}
+button{font:700 .95rem var(--b);border:0;border-radius:99px;padding:12px 24px;background:var(--rose);color:#33102a;cursor:pointer}
+button.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.env{display:block;width:min(100%,380px);aspect-ratio:8/5;margin:auto;padding:0;border-radius:14px;position:relative;background:linear-gradient(#f7b6cb,#ee94b1);box-shadow:0 24px 60px #0008}
+.env::before{content:"";position:absolute;inset:0 0 40% 0;background:#ffc9d9;clip-path:polygon(0 0,100% 0,50% 100%)}
+.env i{position:absolute;left:50%;top:60%;translate:-50% -50%;width:60px;height:60px;border-radius:50%;background:#a8264f;color:#ffe3ec;font:normal 28px/60px var(--b);box-shadow:0 3px 8px #0005}
+.letter{background:repeating-linear-gradient(var(--paper) 0 33px,#eccfd2 33px 34px);color:var(--pen);border-radius:8px;padding:34px 24px;white-space:pre-wrap;overflow-wrap:anywhere;font:600 1.5rem/34px var(--h);box-shadow:0 24px 60px #0008;animation:rise .7s ease both}
+@keyframes rise{from{transform:translateY(30px) scale(.96);opacity:.2}}
+#reason{font:italic 500 1.8rem/1.3 var(--d);min-height:4.6rem;margin-bottom:14px}
+#album{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:30px 20px;margin-top:34px}
+figure{margin:0;min-width:0;background:var(--paper);color:var(--pen);padding:9px 9px 8px;rotate:-2.5deg;position:relative;box-shadow:0 14px 30px #0007;transition:rotate .25s,scale .25s}
+figure:nth-child(even){rotate:2.5deg;margin-top:18px}
+figure:hover{rotate:0deg;scale:1.04;z-index:1}
+figure::before{content:"";position:absolute;top:-11px;left:50%;translate:-50%;width:70px;height:22px;background:#ffd9a0b3;rotate:-3deg}
+figure img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;cursor:zoom-in}
+figcaption{font:600 1.3rem/1.2 var(--h);text-align:center;margin-top:7px;overflow-wrap:anywhere}
+figure button{display:block;margin:2px auto 0;background:none;font-size:.75rem;padding:3px 8px;color:#8b5a78}
+form{display:grid;gap:13px}
+label{display:grid;gap:5px;font-size:.9rem;font-weight:700}
+input,textarea{font:inherit;width:100%;min-width:0;color:var(--ink);background:#0000004d;border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+summary{cursor:pointer;font-weight:700}
+details form{margin-top:16px}
+.msg{font-size:.9rem;color:var(--soft);text-align:center;min-height:1.5em}
+dialog{border:0;background:none;padding:0;max-width:94vw}
+dialog img{display:block;max-width:94vw;max-height:88vh}
+dialog::backdrop{background:#0b0513ee}
+.heart{position:fixed;top:-40px;color:var(--rose);pointer-events:none;animation:fall 3.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(220deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.heart{display:none}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<div id="gate" hidden>
+  <div class="moon"></div>
+  <h1>hai, kamu</h1>
+  <p class="center hand">ada sesuatu di dalam sini</p>
+  <form id="login" class="glass" style="margin-top:28px">
+    <label id="emailrow" hidden>Email pemilik<input id="email" type="email" autocomplete="username"></label>
+    <label>Password<input id="pass" type="password" required autocomplete="current-password"></label>
+    <button>Buka kado</button>
+    <button type="button" class="ghost" id="asowner">Masuk sebagai pemilik</button>
+    <p class="msg" id="loginmsg" role="status"></p>
+  </form>
+</div>
+
+<main id="app" hidden>
+  <header class="center">
+    <div class="moon"></div>
+    <p class="hand">sebuah kado kecil buat</p>
+    <h1 id="to"></h1>
+    <p class="hand">dari <span id="from"></span></p>
+    <p style="margin-top:20px"><button id="hug">Tekan kalau kangen ♥</button></p>
+  </header>
+
+  <section class="center">
+    <h2>hari bersama kamu</h2>
+    <div class="days" id="total">0</div>
+    <div class="parts" id="parts"></div>
+    <p class="msg" id="since"></p>
+  </section>
+
+  <section>
+    <h2>sepucuk surat</h2>
+    <button class="env" id="env" aria-label="Buka surat"><i>♥</i></button>
+    <div class="letter" id="letter" hidden></div>
+  </section>
+
+  <section class="glass center">
+    <h2>kenapa aku sayang kamu</h2>
+    <p id="reason">tekan tombolnya, ya</p>
+    <button class="ghost" id="more">Kasih satu alasan</button>
+  </section>
+
+  <section>
+    <h2>album kita</h2>
+    <form id="up" class="glass">
+      <label>Foto<input type="file" id="file" accept="image/*" required></label>
+      <label>Cerita singkat<input id="cap" maxlength="60" placeholder="Kencan pertama"></label>
+      <button id="upbtn">Simpan foto</button>
+    </form>
+    <p class="msg" id="status" role="status"></p>
+    <div id="album"></div>
+  </section>
+
+  <details class="glass" id="editor" hidden>
+    <summary>Ubah pesan dan surat</summary>
+    <form id="set">
+      <label>Panggilan pacar<input id="f_to" maxlength="30"></label>
+      <label>Nama kamu<input id="f_me" maxlength="30"></label>
+      <label>Tanggal jadian<input type="date" id="f_date"></label>
+      <label>Isi surat<textarea id="f_text" rows="8" maxlength="4000"></textarea></label>
+      <label>Alasan sayang (satu per baris)<textarea id="f_reasons" rows="5" maxlength="2000"></textarea></label>
+      <button id="savebtn" disabled>Simpan perubahan</button>
+      <p class="msg" id="saved" role="status"></p>
+    </form>
+  </details>
+
+  <p class="center"><button class="ghost" id="logout" hidden>Keluar</button></p>
+</main>
+<dialog id="zoom"><img id="zoomimg" alt=""></dialog>
+
+<script type="module">
+/* ====== ISI BAGIAN INI (lihat PANDUAN.md) ====== */
+const firebaseConfig = {
+  apiKey: "ISI_API_KEY",
+  authDomain: "ISI_PROJECT.firebaseapp.com",
+  projectId: "ISI_PROJECT",
+  appId: "ISI_APP_ID"
+};
+const OWNER_UID  = "UID_PEMILIK";          // UID akun kamu
+const GUEST_EMAIL = "tamu@kado.example";   // akun bersama; password-nya = password kado
+/* =============================================== */
+
+const $ = id => document.getElementById(id);
+const demo = firebaseConfig.apiKey.startsWith("ISI_");
+let cfg = {to:"Sayang", me:"aku", date:"", text:"Surat kamu akan muncul di sini.",
+  reasons:["Senyum kamu bikin hari buruk jadi mendingan.","Kamu dengerin ceritaku, termasuk yang diulang tiga kali.","Sama kamu, diam pun nggak canggung."]};
+
+/* tampilan */
+function render(){
+  $("to").textContent=cfg.to; $("from").textContent=cfg.me; $("letter").textContent=cfg.text; tick();
+}
+function fill(){
+  for(const k of ["to","me","date","text"]) $("f_"+k).value=cfg[k];
+  $("f_reasons").value=cfg.reasons.join("\n");
+}
+const addMonths=(d,n)=>{const r=new Date(d.getFullYear(),d.getMonth()+n,1);r.setDate(Math.min(d.getDate(),new Date(r.getFullYear(),r.getMonth()+1,0).getDate()));return r};
+function tick(){
+  const now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const start=cfg.date?new Date(cfg.date+"T00:00:00"):null;
+  if(!start||isNaN(start)||start>now){
+    $("total").textContent="0"; $("parts").textContent="";
+    $("since").textContent=start>now?"Tanggal jadiannya belum tiba.":"Tanggal jadian belum diisi."; return;
+  }
+  let m=(now.getFullYear()-start.getFullYear())*12+now.getMonth()-start.getMonth();
+  if(addMonths(start,m)>now) m--;
+  $("total").textContent=Math.round((today-start)/864e5).toLocaleString("id-ID");
+  const vals=[[Math.floor(m/12),"tahun"],[m%12,"bulan"],[Math.round((today-addMonths(start,m))/864e5),"hari"],[now.getHours(),"jam"],[now.getMinutes(),"menit"],[now.getSeconds(),"detik"]];
+  $("parts").replaceChildren(...vals.map(([v,n])=>Object.assign(document.createElement("span"),{textContent:v+" "+n})));
+  let n=1,a=addMonths(start,12);
+  while(a<today) a=addMonths(start,12*++n);
+  const left=Math.round((a-today)/864e5);
+  $("since").textContent="Sejak "+start.toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})+". "+(left?left+" hari lagi menuju anniversary ke-"+n:"Happy anniversary ke-"+n+"! ♥");
+}
+
+/* interaksi */
+$("env").onclick=()=>{$("env").hidden=true;$("letter").hidden=false;hearts()};
+let last=-1;
+$("more").onclick=()=>{const r=cfg.reasons;if(!r.length)return;let i=Math.floor(Math.random()*r.length);if(i===last)i=(i+1)%r.length;last=i;$("reason").textContent=r[i]};
+function hearts(){for(let i=0;i<30;i++){const e=document.createElement("span");e.className="heart";e.textContent="♥";e.style.cssText=`left:${Math.random()*95}vw;font-size:${14+Math.random()*24}px;animation-delay:${Math.random()}s`;document.body.append(e);setTimeout(()=>e.remove(),5000)}}
+$("hug").onclick=hearts;
+$("zoom").onclick=()=>$("zoom").close();
+
+/* langit berbintang */
+const sky=$("sky"),ctx=sky.getContext("2d");
+function stars(){sky.width=innerWidth;sky.height=innerHeight;for(let i=0;i<140;i++){ctx.fillStyle=`rgba(255,235,245,${.15+Math.random()*.7})`;ctx.beginPath();ctx.arc(Math.random()*sky.width,Math.random()*sky.height,Math.random()*1.3,0,7);ctx.fill()}}
+stars(); addEventListener("resize",stars);
+
+/* foto */
+async function shrink(file){
+  const url=URL.createObjectURL(file), img=new Image();
+  try{
+    img.src=url; await img.decode();
+    for(let max=1280,q=.82; max>300; max*=.8,q-=.05){
+      const k=Math.min(1,max/Math.max(img.width,img.height)), c=document.createElement("canvas");
+      c.width=Math.round(img.width*k); c.height=Math.round(img.height*k);
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+      const data=c.toDataURL("image/jpeg",q);
+      if(data.length<850000) return data;
+    }
+    throw new Error("too big");
+  } finally { URL.revokeObjectURL(url); }
+}
+function album(list,isOwner,remove){
+  $("album").replaceChildren(...list.filter(p=>String(p.img).startsWith("data:image/jpeg;base64,")).map(p=>{
+    const f=document.createElement("figure"), i=new Image(), c=document.createElement("figcaption");
+    i.src=p.img; i.alt=p.caption||"Foto kita";
+    i.onclick=()=>{$("zoomimg").src=p.img;$("zoom").showModal()};
+    c.textContent=p.caption||"♥"; f.append(i,c);
+    if(isOwner){
+      const b=document.createElement("button"); b.textContent="Hapus";
+      b.onclick=()=>{if(confirm("Hapus foto ini?")) remove(p.id).catch(()=>$("status").textContent="Foto gagal dihapus.")};
+      f.append(b);
+    }
+    return f;
+  }));
+  $("status").textContent=list.length?list.length+" kenangan tersimpan":"Belum ada foto.";
+}
+function onUpload(save){
+  $("up").onsubmit=async e=>{
+    e.preventDefault(); $("upbtn").disabled=true; $("status").textContent="Menyimpan foto…";
+    try{ await save(await shrink($("file").files[0]), $("cap").value.trim()); $("up").reset(); $("status").textContent="Foto tersimpan ♥"; }
+    catch{ $("status").textContent="Foto gagal disimpan. Coba foto JPG/PNG lain."; }
+    $("upbtn").disabled=false;
+  };
+}
+const readForm=()=>({to:$("f_to").value.trim()||"Sayang", me:$("f_me").value.trim()||"aku", date:$("f_date").value,
+  text:$("f_text").value, reasons:$("f_reasons").value.split("\n").map(s=>s.trim()).filter(Boolean)});
+
+render(); setInterval(tick,1000);
+
+if(demo){
+  /* mode contoh: tidak ada yang tersimpan */
+  $("app").hidden=false; $("editor").hidden=false; $("savebtn").disabled=false; fill();
+  let list=[];
+  const draw=()=>{album(list,true,async id=>{list=list.filter(p=>p.id!==id);draw()})};
+  draw(); $("status").textContent="Mode contoh: isi konfigurasi Firebase supaya data tersimpan.";
+  onUpload(async(img,caption)=>{list.unshift({id:Date.now(),img,caption});draw()});
+  $("set").onsubmit=e=>{e.preventDefault();cfg=readForm();render();$("saved").textContent="Mode contoh: belum tersimpan permanen."};
+} else {
+  const base="https://www.gstatic.com/firebasejs/12.19.0/";
+  const [{initializeApp},A,F]=await Promise.all([import(base+"firebase-app.js"),import(base+"firebase-auth.js"),import(base+"firebase-firestore.js")]);
+  const app=initializeApp(firebaseConfig), auth=A.getAuth(app), db=F.getFirestore(app);
+  let owner=false, stops=[];
+
+  $("asowner").onclick=()=>{const show=$("emailrow").hidden;$("emailrow").hidden=!show;$("email").required=show;$("asowner").textContent=show?"Masuk sebagai tamu":"Masuk sebagai pemilik"};
+  $("login").onsubmit=async e=>{
+    e.preventDefault(); $("loginmsg").textContent="Membuka…";
+    try{ await A.signInWithEmailAndPassword(auth,$("emailrow").hidden?GUEST_EMAIL:$("email").value,$("pass").value); $("login").reset(); $("loginmsg").textContent=""; }
+    catch{ $("loginmsg").textContent="Belum bisa masuk. Cek password dan koneksi."; }
+  };
+  $("logout").onclick=async()=>{await A.signOut(auth);location.reload()};
+
+  A.onAuthStateChanged(auth,user=>{
+    stops.forEach(s=>s()); stops=[];
+    $("gate").hidden=!!user; $("app").hidden=!user; if(!user) return;
+    owner=user.uid===OWNER_UID;
+    $("editor").hidden=!owner; $("logout").hidden=false;
+    let dirty=false; $("set").oninput=()=>dirty=true;
+    const ref=F.doc(db,"app","settings");
+    stops.push(F.onSnapshot(ref,s=>{
+      if(s.exists()){cfg={...cfg,...s.data()};render();}
+      if(!dirty) fill();
+      if(s.exists()||!s.metadata.fromCache) $("savebtn").disabled=false;
+    },()=>$("status").textContent="Data gagal dimuat. Cek aturan Firestore."));
+    stops.push(F.onSnapshot(F.query(F.collection(db,"photos"),F.orderBy("at","desc"),F.limit(100)),
+      q=>album(q.docs.map(d=>({id:d.id,...d.data()})),owner,id=>F.deleteDoc(F.doc(db,"photos",id))),
+      ()=>$("status").textContent="Album gagal dimuat. Cek aturan Firestore."));
+    onUpload((img,caption)=>F.addDoc(F.collection(db,"photos"),{img,caption,at:Date.now()}));
+    $("set").onsubmit=async e=>{
+      e.preventDefault(); $("savebtn").disabled=true;
+      try{ await F.setDoc(ref,readForm()); dirty=false; $("saved").textContent="Tersimpan ♥"; }
+      catch{ $("saved").textContent="Gagal menyimpan."; }
+      $("savebtn").disabled=false;
+    };
+  });
+}
+</script>
+</body>
+</html>
